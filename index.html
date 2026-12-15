@@ -204,7 +204,8 @@ header.solid{background:rgba(8,19,41,.86);backdrop-filter:blur(14px);border-colo
 .price s{color:var(--mute);font-size:18px}
 .mo{margin-top:6px;font-size:14px;color:var(--cy2);font-weight:600}
 .pr .mo{color:var(--gold)}
-.offer{position:relative;z-index:55;background:linear-gradient(90deg,#B8862A,#F2B33D 50%,#B8862A);color:#241600;font-size:15px}
+.offer{position:relative;z-index:55;background:linear-gradient(90deg,#A8101C,#E11D2E 50%,#A8101C);color:#FFFFFF;font-size:15px}
+.offer s{opacity:.85;text-decoration-thickness:2px}
 .offer .w{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 14px;min-height:44px;padding-block:6px;text-align:center}
 .offer a{font-weight:700;text-underline-offset:3px}
 .seats{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding:18px 22px;border-radius:18px;border:1px solid rgba(242,179,61,.45);background:rgba(242,179,61,.08)}
@@ -268,6 +269,35 @@ footer svg{height:44px;width:auto}
 .fab.on{transform:none}.fab svg{width:26px;height:26px}
 @media(max-width:520px){.fab span{display:none}.fab{width:60px;padding:0;justify-content:center}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}}
+
+/* promoção */
+.plan.promo{border-color:#FF4D4D;background:linear-gradient(160deg,#3a0d16,#102247 70%);box-shadow:0 0 0 1px rgba(255,77,77,.35),0 18px 50px -18px rgba(255,59,59,.6)}
+.plan.promo[aria-pressed=true]{border-color:#FF6B6B;background:linear-gradient(160deg,#4a1019,#13306a 75%)}
+.plan .tag.red{background:#E11D2E;color:#FFFFFF;letter-spacing:.08em;animation:pp-pulse 1.6s ease-in-out infinite}
+@keyframes pp-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.price.promo-p{flex-direction:column;align-items:flex-start;gap:2px}
+.price.promo-p .de{font-size:18px;color:#C9D3EA;font-weight:600}
+.price.promo-p .de s,.pp-de s{color:#C9D3EA;text-decoration-color:#FF4D4D;text-decoration-thickness:3px}
+.plan.promo .price b{color:#FF4D4D;font-size:clamp(46px,5vw,60px)}
+.plan.promo .mo{color:#FFC2C2}
+.promo-how{margin-top:16px;padding:20px 22px;border-radius:18px;border:1px solid rgba(255,77,77,.55);background:rgba(225,29,46,.10)}
+.promo-how b{color:#FF6B6B}
+.promo-how ol{margin:10px 0 0;padding-left:22px;display:grid;gap:6px;color:var(--ink)}
+.promo-how p{margin-top:10px;color:var(--ink)}
+.promo-pop{position:fixed;z-index:80;left:50%;top:96px;transform:translate(-50%,-16px);width:min(92vw,420px);box-sizing:border-box;padding:28px 24px 22px;border-radius:22px;background:linear-gradient(160deg,#3a0d16,#102247 70%);border:2px solid #FF4D4D;box-shadow:0 24px 70px -20px rgba(0,0,0,.75),0 0 0 6px rgba(225,29,46,.18);opacity:0;transition:opacity .35s,transform .35s;text-align:center}
+.promo-pop.on{opacity:1;transform:translate(-50%,0)}
+.promo-pop[hidden]{display:none}
+.pp-x{position:absolute;top:6px;right:8px;width:44px;height:44px;border:0;background:none;color:#C9D3EA;font-size:30px;line-height:1;cursor:pointer}
+.pp-tag{display:inline-block;padding:6px 16px;border-radius:99px;background:#E11D2E;color:#FFFFFF;font-weight:800;font-size:14px;letter-spacing:.14em}
+.promo-pop h3{margin-top:12px;font-size:22px;color:var(--ink)}
+.pp-de{margin-top:4px;font-size:18px;color:#C9D3EA;font-weight:600}
+.pp-por{font-size:clamp(56px,15vw,72px);font-weight:800;line-height:1;color:#FF4D4D;letter-spacing:-.03em;margin-top:2px}
+.pp-sub{margin-top:10px;color:var(--ink);font-size:16px}
+.pp-vg{margin-top:8px;font-size:16px;color:#FFC2C2}
+.pp-vg b{color:#FF6B6B}
+.pp-btns{margin-top:16px;display:grid;gap:6px;justify-items:center}
+.pp-link{color:var(--cy2);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:600px){.promo-pop{top:50%;transform:translate(-50%,-46%)}.promo-pop.on{transform:translate(-50%,-50%)}}
 </style>
 </head>
 <body class="lock">
@@ -295,7 +325,7 @@ footer svg{height:44px;width:auto}
   </svg>
 </div>
 
-<div class="offer"><div class="w"><span><b>Condição de lançamento:</b> últimas <b class="vg"></b> vagas para empresas selecionadas.</span><a class="wa" data-m="vaga" href="#">Garantir minha vaga</a></div></div>
+<div class="offer"><div class="w"><span><b>PROMOÇÃO:</b> Site Pronto de <s>R$ 570</s> por <b>R$ 59,90</b> · restam <b class="vg"></b> vagas</span><a class="wa" data-m="promo" href="#">Quero a promoção</a></div></div>
 <header id="hdr">
   <div class="w nav">
     <a class="logo" href="#topo" aria-label="CS Sites, início"><svg viewBox="0 0 544 200" style="aspect-ratio:544/200"><use href="#lg"/></svg></a>
@@ -394,8 +424,9 @@ footer svg{height:44px;width:auto}
   <div class="w">
     <span class="kick rv">Planos</span>
     <h2 class="h2 rv d1">Escolha o seu site. <span class="cy">Veja o que vem nele.</span></h2>
-    <p class="lead rv d2">Estamos selecionando poucas empresas para desenvolver os nossos sites com condição de lançamento. Toque em um plano para montar a prévia.</p>
-    <div class="seats rv"><div class="dots"><i></i><i></i><i></i></div><span><b>Restam <span class="vg"></span> vagas</b> com valor de lançamento. Depois disso, os preços voltam ao normal.</span></div>
+    <p class="lead rv d2">A promoção do Site Pronto vale para as próximas <span class="vg"></span> empresas. Toque em um plano para montar a prévia.</p>
+    <div class="seats rv"><div class="dots"><i></i><i></i><i></i></div><span><b>Restam <span class="vg"></span> vagas</b> na promoção. Depois disso, o Site Pronto volta para R$ 570.</span></div>
+    <div class="promo-how rv"><b>Como funciona o Site Pronto de R$ 59,90</b><ol><li>Você manda textos, fotos e logo.</li><li>Em até 7 dias a gente monta o seu site profissional completo.</li><li>Você recebe os arquivos e um passo a passo simples para colocar no ar.</li></ol><p>Prefere que a gente coloque no ar com o seu domínio? <b>+ R$ 50</b>: R$ 40 do domínio .com.br no seu nome (1º ano) e R$ 10 da configuração.</p></div>
     <div class="plans" id="plans"></div>
     <div class="preview rv">
       <div class="pwin"><div class="win" style="position:relative;inset:auto;box-shadow:none;border:0;border-radius:0;animation:none"><div class="bar"><i></i><i></i><i></i><u></u></div></div><div class="pbody" id="pbody"></div></div>
@@ -403,7 +434,7 @@ footer svg{height:44px;width:auto}
         <h3 id="pvTitle" style="font-size:24px"></h3>
         <ul class="inc" id="inc" style="margin-top:16px"></ul>
         <div class="btns" style="margin-top:22px"><a class="btn b-wa" id="pvBtn" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Quero esse plano</a></div>
-        <p class="note">Condição de lançamento para as próximas <span class="vg"></span> empresas. Domínio (.com.br, cerca de R$ 40/ano) pago à parte, direto no registro.br.</p>
+        <p class="note">Promoção para as próximas <span class="vg"></span> empresas. No Site Pronto, colocar no ar com o seu domínio .com.br custa + R$ 50 (R$ 40 do domínio no 1º ano e R$ 10 da configuração). Nos outros planos, o domínio (cerca de R$ 40/ano) é pago à parte, direto no registro.br.</p>
       </div>
     </div>
   </div>
@@ -419,7 +450,7 @@ footer svg{height:44px;width:auto}
       <div class="st rv d2"><em>3</em><h3>Criação</h3><p>Design, texto e animações. Você acompanha e pede ajustes.</p></div>
       <div class="st rv d3"><em>4</em><h3>No ar</h3><p>Publicamos no seu domínio, com cadeado de segurança e o WhatsApp funcionando.</p></div>
     </div>
-    <div class="ctab rv"><div><h3>Só <span class="vg"></span> vagas com preço de lançamento.</h3><p>Garanta a sua antes que os valores voltem ao normal.</p></div><a class="btn b-wa xl pulse wa" data-m="vaga" href="#"><svg><use href="#wa"/></svg>Garantir minha vaga</a></div>
+    <div class="ctab rv"><div><h3>Só <span class="vg"></span> vagas na promoção de R$ 59,90.</h3><p>Garanta a sua antes que o Site Pronto volte para R$ 570.</p></div><a class="btn b-wa xl pulse wa" data-m="vaga" href="#"><svg><use href="#wa"/></svg>Garantir minha vaga</a></div>
   </div>
 </section>
 
@@ -467,10 +498,11 @@ footer svg{height:44px;width:auto}
     <span class="kick rv">Dúvidas</span>
     <h2 class="h2 rv d1">Perguntas frequentes</h2>
     <div class="faq rv d2">
-      <details><summary>Em quanto tempo o site fica pronto?</summary><p>O plano Básico fica pronto em até 7 dias depois que recebemos o conteúdo (textos, fotos e logo). Projetos Premium com área do cliente têm prazo combinado na proposta.</p></details>
+      <details><summary>Como funciona o Site Pronto de R$ 59,90?</summary><p>Você manda textos, fotos e logo, e em até 7 dias a gente entrega o seu site profissional completo, todo montado. Você recebe os arquivos e um passo a passo simples para colocar no ar. Se preferir que a gente coloque no ar com o seu domínio .com.br, são + R$ 50: R$ 40 do registro do domínio no seu nome (1º ano) e R$ 10 da configuração.</p></details>
+      <details><summary>Em quanto tempo o site fica pronto?</summary><p>O Site Pronto fica pronto em até 7 dias depois que recebemos o conteúdo (textos, fotos e logo). Projetos Premium com área do cliente têm prazo combinado na proposta.</p></details>
       <details><summary>Eu preciso ter logo e fotos?</summary><p>Ajuda, mas não é obrigatório. Podemos melhorar a sua logo, criar uma nova e organizar as imagens do seu negócio.</p></details>
-      <details><summary>O domínio (www) está incluso?</summary><p>Ajudamos você a registrar o domínio no seu nome e configuramos tudo. O registro de um .com.br custa por volta de R$ 40 por ano, pago direto ao registro.br.</p></details>
-      <details><summary>Consigo alterar o site depois?</summary><p>No Site Pronto, 3 rodadas de ajustes estão incluídas na entrega; mudanças depois disso são orçadas à parte. Nos planos com mensalidade, atualizamos preços, promoções, banners e fotos todo mês, sem custo extra.</p></details>
+      <details><summary>O domínio (www) está incluso?</summary><p>O domínio .com.br fica no seu nome e custa por volta de R$ 40 por ano, pago ao registro.br. No Site Pronto, se quiser que a gente coloque o site no ar com o seu domínio, são + R$ 50: R$ 40 do domínio no 1º ano e R$ 10 da configuração.</p></details>
+      <details><summary>Consigo alterar o site depois?</summary><p>No Site Pronto, 1 rodada de ajustes está incluída na entrega; mudanças depois disso são orçadas à parte. Nos planos com mensalidade, atualizamos preços, promoções, banners e fotos todo mês, sem custo extra.</p></details>
       <details><summary>O que entra na mensalidade?</summary><p>Hospedagem e segurança do site, backup, e até 4 atualizações por mês: preços, ofertas da semana, banner de campanha, fotos e textos. Ideal para supermercados, clínicas, lojas e quem vive de promoção.</p></details>
       <details><summary>Vocês fazem só sites?</summary><p>Não. Também fazemos planejamento de marketing, criação de anúncios, melhoria de logomarca, mascote digital e atendimento automático no WhatsApp.</p></details>
     </div>
@@ -492,6 +524,16 @@ footer svg{height:44px;width:auto}
   <div>WhatsApp: <a class="wa" data-m="geral" href="#" id="fNum"></a><br>Sites, marca e marketing para o seu negócio</div>
   <div>© <span id="yr"></span> CS Sites · Todos os direitos reservados.</div>
 </div></footer>
+<div class="promo-pop" id="promoPop" role="dialog" aria-labelledby="ppT" hidden>
+  <button type="button" class="pp-x" id="ppX" aria-label="Fechar">&times;</button>
+  <span class="pp-tag">PROMOÇÃO</span>
+  <h3 id="ppT">Site Pronto</h3>
+  <div class="pp-de">de <s>R$ 570</s> por</div>
+  <div class="pp-por">R$ 59,90</div>
+  <p class="pp-sub">Site profissional completo, todo montado.</p>
+  <p class="pp-vg">Restam <b class="vg"></b> vagas na promoção</p>
+  <div class="pp-btns"><a class="btn b-wa wa" data-m="promo" href="#"><svg><use href="#wa"/></svg>Quero a promoção</a><a class="pp-link" href="#planos" id="ppVer">Ver o que vem no site</a></div>
+</div>
 <a class="fab wa" id="fab" data-m="geral" href="#" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg><span>Pedir orçamento</span></a>
 
 <script>
@@ -504,8 +546,9 @@ const MSGS = {
   bot: "Olá! Quero saber sobre o atendimento automático 24h no WhatsApp.",
   trab: "Olá! Quero saber mais sobre os trabalhos de vocês em sites. Pode me mostrar outros exemplos?",
   diag: "Olá! Quero um diagnóstico grátis do meu negócio: o que devo fazer primeiro para atrair mais clientes?",
-  plano: p => `Olá! Quero garantir uma das vagas de lançamento no plano ${p} da CS Sites.`,
-  vaga: "Olá! Quero saber se ainda tem vaga na condição de lançamento da CS Sites."
+  promo: "Olá! Vi a promoção do Site Pronto por R$ 59,90 e quero garantir a minha vaga.",
+  plano: p => p==="Pronto" ? "Olá! Vi a promoção do Site Pronto por R$ 59,90 e quero garantir a minha vaga." : `Olá! Quero saber mais sobre o plano ${p} da CS Sites.`,
+  vaga: "Olá! Quero saber se ainda tem vaga na promoção do Site Pronto por R$ 59,90."
 };
 // Para adicionar um trabalho: crie a pasta portfolio/nome com o index.html e inclua um item aqui.
 const WORKS = [
@@ -514,11 +557,11 @@ const WORKS = [
   { id:"nerd", name:"Nerd Gainz", desc:"Canal geek com loja de produtos", url:"nerdgainz.com.br", src:"portfolio/nerdgainz/index.html", color:"#ff9f1c", chips:["Abertura animada","Loja com filtros","Favoritos"] },
   { id:"aurora", name:"Aurora Estética", desc:"Clínica de estética · modelo de demonstração", url:"auroraestetica.com.br", src:"portfolio/aurora/index.html", color:"#d6a093", chips:["Quiz de protocolo","Antes e depois","Agenda online"] },
 ];
-const VAGAS = 3; // vagas da condição de lançamento
+const VAGAS = 20; // vagas REAIS da promoção: quando fechar uma venda, diminua este número
 const PLANS = [
-  { id:"Pronto", name:"Site Pronto", price:"570", old:"840", desc:"Seu site completo, entregue em até 7 dias, com 3 rodadas de ajustes finos incluídas. Pagou, é seu.", blocks:["menu","anim","hero","wa","info","galeria","mapa","rodape"] },
-  { id:"Campanhas", name:"Site + Campanhas", price:"470", old:"720", month:"140", desc:"Para quem vive de promoção: supermercados, clínicas, lojas. Atualizamos preços, ofertas e banners todo mês.", blocks:["menu","anim","hero","wa","info","camp","video","galeria","depo","mapa","rodape"], hot:"Mais escolhido" },
-  { id:"Premium", name:"Site Premium", price:"1.270", old:"1.940", month:"240", desc:"Tudo o que você imaginar: área do cliente, comunidade e atendimento 24h no WhatsApp.", blocks:["menu","anim","hero","wa","info","camp","video","galeria","depo","mapa","plat","forum","social","bot","rodape"], gold:true }
+  { id:"Pronto", name:"Site Pronto", price:"59,90", old:"570", promo:"PROMOÇÃO", extra:"pagamento único · quer no ar com o seu domínio? + R$ 50", desc:"Seu site profissional completo, todo montado, em até 7 dias, com 1 rodada de ajustes. Você recebe os arquivos e o passo a passo para colocar no ar.", blocks:["menu","anim","hero","wa","info","galeria","mapa","rodape"] },
+  { id:"Campanhas", name:"Site + Campanhas", price:"470", month:"140", desc:"Para quem vive de promoção: supermercados, clínicas, lojas. Atualizamos preços, ofertas e banners todo mês.", blocks:["menu","anim","hero","wa","info","camp","video","galeria","depo","mapa","rodape"], hot:"Recomendado" },
+  { id:"Premium", name:"Site Premium", price:"1.270", month:"240", desc:"Tudo o que você imaginar: área do cliente, comunidade e atendimento 24h no WhatsApp.", blocks:["menu","anim","hero","wa","info","camp","video","galeria","depo","mapa","plat","forum","social","bot","rodape"], gold:true }
 ];
 /* ========================================== */
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -632,13 +675,22 @@ const B={camp:["Atualização mensal de preços e promoções"],menu:["Menu de n
 const ALL=Object.keys(B);
 $("#pbody").innerHTML=ALL.map(k=>`<div class="blk${B[k][1]?" big":""}${["plat","forum","social","bot"].includes(k)?" gold":""}" data-k="${k}">${B[k][0]}</div>`).join("");
 $("#inc").innerHTML=ALL.map(k=>`<li data-k="${k}">${B[k][0]}</li>`).join("");
-$("#plans").innerHTML=PLANS.map((p,i)=>`<button type="button" class="plan rv d${i}${p.gold?" pr":""}" data-i="${i}" aria-pressed="false">${p.hot?`<span class="tag">${p.hot}</span>`:""}<h3>${p.name}</h3><p>${p.desc}</p><div class="price"><s>R$ ${p.old}</s><b>R$ ${p.price}</b></div><div class="mo">${p.month?`+ R$ ${p.month}/mês de manutenção e campanhas`:"pagamento único"}</div></button>`).join("");
+$("#plans").innerHTML=PLANS.map((p,i)=>`<button type="button" class="plan rv d${i}${p.gold?" pr":""}${p.promo?" promo":""}" data-i="${i}" aria-pressed="false">${p.promo?`<span class="tag red">${p.promo}</span>`:p.hot?`<span class="tag">${p.hot}</span>`:""}<h3>${p.name}</h3><p>${p.desc}</p>${p.promo?`<div class="price promo-p"><span class="de">de <s>R$ ${p.old}</s> por</span><b>R$ ${p.price}</b></div>`:`<div class="price">${p.old?`<s>R$ ${p.old}</s>`:""}<b>R$ ${p.price}</b></div>`}<div class="mo">${p.month?`+ R$ ${p.month}/mês de manutenção e campanhas`:(p.extra||"pagamento único")}</div></button>`).join("");
 function pick(i){const p=PLANS[i];$$(".plan").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===i));
   $$("#pbody .blk").forEach(b=>b.classList.toggle("off",!p.blocks.includes(b.dataset.k)));
   $$("#inc li").forEach(l=>l.classList.toggle("no",!p.blocks.includes(l.dataset.k)));
   $("#pvTitle").textContent=`${p.name} · R$ ${p.price}${p.month?` + R$ ${p.month}/mês`:""}`;$("#pvBtn").href=waUrl(MSGS.plano(p.id))}
-$$(".plan").forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(1);
+$$(".plan").forEach(b=>b.onclick=()=>pick(+b.dataset.i));pick(0);
 $$(".vg").forEach(e=>e.textContent=VAGAS);
+/* janelinha da promoção: aparece uma vez por visita */
+(function(){const pp=$("#promoPop");if(!pp)return;let seenPP=false;try{seenPP=sessionStorage.getItem("cs_promo")==="1"}catch(e){}
+if(seenPP)return;const mark=()=>{try{sessionStorage.setItem("cs_promo","1")}catch(e){}};
+const open=()=>{pp.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>pp.classList.add("on")))};
+const close=()=>{mark();pp.classList.remove("on");setTimeout(()=>{pp.hidden=true},350)};
+$("#ppX").onclick=close;$("#ppVer").addEventListener("click",close);pp.querySelector(".wa").addEventListener("click",mark);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!pp.hidden)close()});
+setTimeout(open,document.getElementById("intro")?4300:1200);})();
+
 watch();
 
 /* constellation background */
